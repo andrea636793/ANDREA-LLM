@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420">
 <rect width="800" height="420" rx="12" fill="white"/>
-<g font-family="Arial,sans-serif" fill="#172033">
-<text x="400" y="35" text-anchor="middle" font-size="21" font-weight="bold">Validation Answer Token Accuracy (%)</text>
+<g font-family="Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" fill="#172033">
+<text x="400" y="35" text-anchor="middle" font-size="21" font-weight="bold">검증 답변 토큰 정확도 (%)</text>
 <path d="M80 320.0 H750" stroke="#dce3eb"/>
 <text x="65" y="325.0" text-anchor="end" font-size="13">0</text>
 <path d="M80 270.0 H750" stroke="#dce3eb"/>
@@ -26,7 +26,7 @@
 <circle cx="582.5" cy="103.78830216617703" r="5" fill="#2563eb"/>
 <circle cx="750.0" cy="96.4562585082754" r="5" fill="#2563eb"/>
 <path d="M150 393 h30" stroke="#2563eb" stroke-width="4"/>
-<text x="190" y="398" font-size="15">Full Loss</text>
+<text x="190" y="398" font-size="15">질문·답변 전체 학습</text>
 <polyline points="80.00,163.02 247.50,122.42 415.00,108.16 582.50,98.69 750.00,93.40" stroke="#059669" stroke-width="4" fill="none"/>
 <circle cx="80.0" cy="163.0238112297294" r="5" fill="#059669"/>
 <circle cx="247.5" cy="122.41694729048743" r="5" fill="#059669"/>
@@ -34,6 +34,6 @@
 <circle cx="582.5" cy="98.68930763535622" r="5" fill="#059669"/>
 <circle cx="750.0" cy="93.3992500776194" r="5" fill="#059669"/>
 <path d="M450 393 h30" stroke="#059669" stroke-width="4"/>
-<text x="490" y="398" font-size="15">Answer-only Loss</text>
-<text x="415" y="370" text-anchor="middle">Epoch</text>
+<text x="490" y="398" font-size="15">답변 중심 학습</text>
+<text x="415" y="370" text-anchor="middle">반복 학습 횟수</text>
 </g></svg>

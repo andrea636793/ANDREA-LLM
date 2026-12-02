@@ -98,9 +98,9 @@ D와 F 모델의 비교에서는 배치 구성과 학습률 일정에도 차이�
 
 ## 실험 결과 자료
 
-- [학습 성능 변화 자료](learning-curve.csv)
-- [공통 질의응답 평가 자료](common-qa-evaluation.csv)
-- [수학적 추론 평가 자료](reasoning-comparison.csv)
+- [학습 성능 변화 자료](ko/learning-curve.csv)
+- [공통 질의응답 평가 자료](ko/common-qa-evaluation.csv)
+- [수학적 추론 평가 자료](ko/reasoning-comparison.csv)
 
 ## 향후 연구 과제
 

@@ -1,61 +1,104 @@
 # ANDREA-LLM V0.12
 
-**Independent Language Model Research Engine**
+**독자적인 언어 모델 연구개발 시스템**
 
-데이터부터 언어 모델까지 직접 구현하는 독립적인 AI 연구개발 프로젝트입니다.
+## 프로젝트 용어 정의
 
-[Research Website](https://andrea636793.github.io/ANDREA-LLM/)
+이 프로젝트에서 모국어는 대한민국의 국어를 뜻합니다.
 
-## Research Highlights
+## 프로젝트 목적
 
-| Metric | Result |
+기업이나 기관이 보유한 데이터를 활용하여 자체 인공지능을
+개발할 수 있는 기술을 확보하기 위한 연구 프로젝트입니다.
+
+외부 상용 인공지능 서비스와 사전학습 모델의 가중치에
+의존하지 않고 데이터 처리, 신경망, 학습 및 추론 시스템을
+직접 구현하고 연구합니다.
+
+[연구 홈페이지](https://andrea636793.github.io/ANDREA-LLM/)
+
+## 주요 연구 성과
+
+| 항목 | 결과 |
 |---|---:|
-| Model Parameters | 9,064,448 |
-| Software Tests | 237/237 passed |
-| QA Examples | 7,473 |
-| Best Validation PPL (V0.11) | 12.2223 |
-| Best Token Accuracy (V0.11) | 54.38% |
+| 모델 매개변수 | 9,064,448개 |
+| 자동화 테스트 | 237/237 통과 |
+| 수학 학습·검증 데이터 | 7,473문제 |
+| 최저 검증 혼란도 (V0.11) | 12.2223 |
+| 최고 검증 토큰 정확도 (V0.11) | 54.38% |
 
-## System Architecture
+## 시스템 구조
 
-Data Collection → Parquet Adapter → Preprocessing → BPE Tokenizer → Transformer → Training → Evaluation
+데이터 수집 → 데이터 형식 변환 → 전처리 → 토큰 변환
+→ 트랜스포머 → 모델 학습 → 추론 및 성능 평가
 
-Korean text cleaning is available as a standalone module.
+모국어 텍스트 정제 모듈은 독립 모듈로 구현되었습니다.
 
-## Learning Performance
+## 이번 주 연구개발
 
-![Validation Perplexity](assets/learning-curve.svg)
+- 모국어판 위키백과 데이터 수집 및 처리 모듈 개발
+- 수학 문제 6,758개를 이용한 모델 학습
+- 수학 문제 715개를 이용한 검증
+- 약 291만~906만 매개변수 규모의 모델 비교
+- 문맥 길이 128토큰 및 512토큰 비교
+- 질문·답변 전체 학습과 답변 중심 학습 비교
+- 실제 생성 응답의 수학적 추론 능력 평가
+- 데이터 처리 및 언어 모델 소스코드 통합
 
-![Token Accuracy](assets/token-accuracy.svg)
+## 학습 성능
 
-## Research Findings
+### 검증 혼란도 변화
 
-- Full Loss achieved the lowest validation perplexity.
-- Answer-only Loss achieved the highest token accuracy.
-- Final-number matches: 6/192.
-- Strict joint reasoning criterion: 0/192.
+![검증 혼란도](assets/learning-curve.svg)
 
-Token accuracy is not mathematical problem-solving accuracy.
+### 검증 토큰 정확도 변화
 
-V0.12 integrates software modules. Model metrics are from V0.11.
+![검증 토큰 정확도](assets/token-accuracy.svg)
 
-## Research Documents
+## 실험을 통해 확인한 사실
 
-- [V0.12 Integration Report](integration-v0.12.md)
-- [V0.11 Research Report](research-v0.11.md)
-- [Learning Curve](learning-curve.csv)
-- [QA Evaluation](common-qa-evaluation.csv)
-- [Reasoning Comparison](reasoning-comparison.csv)
+- 전체 학습 방식은 가장 낮은 검증 혼란도를 기록했습니다.
+- 답변 중심 학습은 가장 높은 검증 토큰 정확도를 기록했습니다.
+- 전체 생성 응답 192개 중 정답 수치 일치는 6개였습니다.
+- 정답과 산술 검증을 함께 만족한 응답은 없었습니다.
 
-## Interactive Laboratory
+토큰 정확도는 실제 수학 문제 정답률과 다릅니다.
 
-[Browser Training Playground](https://andrea-llm-classroom.amicablesun5.chatgpt.site/)
+V0.12는 소프트웨어 통합 버전이며 모델 성능은
+V0.11의 실험 결과입니다.
 
-The browser demonstration is separate from the research model.
+## 연구 자료
 
-## Limitations
+- [V0.12 통합 연구 보고서](integration-v0.12.md)
+- [V0.11 상세 실험 보고서](research-v0.11.md)
+- [학습 성능 변화 자료](ko/learning-curve.csv)
+- [모델별 성능 비교 자료](ko/common-qa-evaluation.csv)
+- [수학적 추론 평가 자료](ko/reasoning-comparison.csv)
 
-Independent test-set evaluation and multi-seed experiments remain necessary.
-Raw data, model weights and internal source code are not redistributed.
+## 원본 실험 데이터
 
-Research date: 2026-12-02
+- [학습 곡선 원본](learning-curve.csv)
+- [공통 평가 원본](common-qa-evaluation.csv)
+- [추론 실험 원본](reasoning-comparison.csv)
+
+원본 자료는 실험의 재현성과 무결성을 위해 보존합니다.
+
+## 인공지능 학습 실습실
+
+[브라우저 기반 학습 실습 시작](https://andrea-llm-classroom.amicablesun5.chatgpt.site/)
+
+실습 환경은 Python 기반 연구 모델과 별개의 프로그램입니다.
+
+## 연구의 한계 및 향후 방향
+
+현재는 실험용 소형 언어 모델입니다.
+독립적인 시험 데이터와 여러 무작위 초기화 조건을
+이용한 추가 검증이 필요합니다.
+
+모국어판 위키백과 데이터는 이용 조건 검토가 끝나기 전까지
+모델 학습에 사용하지 않습니다.
+
+이 공개 저장소에는 원본 학습 데이터, 모델 가중치,
+내부 소스코드를 배포하지 않습니다.
+
+**연구 기준일: 2026년 12월 2일**
