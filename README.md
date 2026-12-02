@@ -1,4 +1,22 @@
-# ANDREA-LLM V0.11
+# ANDREA-LLM V0.12
+
+Independent Language Model Research Engine
+
+## Latest Development Update
+
+- Korean text processing
+- Parquet data adaptation
+- Integrated language model research engine
+- Automated regression tests: 237/237 passed
+
+[Read the V0.12 integration report](integration-v0.12.md)
+
+The model evaluation metrics below are from V0.11.
+No additional model training was performed for V0.12.
+
+---
+
+## V0.11 Research Report
 
 
 **Research Report | 2026-12-02**
