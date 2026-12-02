@@ -1,7 +1,5 @@
 # ANDREA-LLM V0.11
 
-> 성모전자 · MARIA Project
-> 사랑의 실천을 기술로.
 
 **Research Report | 2026-12-02**
 
@@ -121,9 +119,3 @@ Arithmetic verification alone does not establish semantic correctness.
 - Automated tests: 186/186
 
 This public report contains aggregate experimental statistics only. Model weights, raw data, credentials and internal development history are not included.
-
----
-
-**성모전자 · MARIA**
-
-*사랑의 실천을 기술로.*
