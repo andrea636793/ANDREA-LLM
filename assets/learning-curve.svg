@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420">
+<rect width="800" height="420" rx="12" fill="white"/>
+<g font-family="Arial,sans-serif" fill="#172033">
+<text x="400" y="35" text-anchor="middle" font-size="21" font-weight="bold">Validation Answer Perplexity</text>
+<path d="M80 320.0 H750" stroke="#dce3eb"/>
+<text x="65" y="325.0" text-anchor="end" font-size="13">0</text>
+<path d="M80 270.0 H750" stroke="#dce3eb"/>
+<text x="65" y="275.0" text-anchor="end" font-size="13">10</text>
+<path d="M80 220.0 H750" stroke="#dce3eb"/>
+<text x="65" y="225.0" text-anchor="end" font-size="13">20</text>
+<path d="M80 170.0 H750" stroke="#dce3eb"/>
+<text x="65" y="175.0" text-anchor="end" font-size="13">30</text>
+<path d="M80 120.0 H750" stroke="#dce3eb"/>
+<text x="65" y="125.0" text-anchor="end" font-size="13">40</text>
+<path d="M80 70.0 H750" stroke="#dce3eb"/>
+<text x="65" y="75.0" text-anchor="end" font-size="13">50</text>
+<text x="80.0" y="345" text-anchor="middle">1</text>
+<text x="247.5" y="345" text-anchor="middle">2</text>
+<text x="415.0" y="345" text-anchor="middle">3</text>
+<text x="582.5" y="345" text-anchor="middle">4</text>
+<text x="750.0" y="345" text-anchor="middle">5</text>
+<polyline points="80.00,103.34 247.50,207.51 415.00,237.47 582.50,251.81 750.00,258.89" stroke="#2563eb" stroke-width="4" fill="none"/>
+<circle cx="80.0" cy="103.34171637614358" r="5" fill="#2563eb"/>
+<circle cx="247.5" cy="207.5060285968063" r="5" fill="#2563eb"/>
+<circle cx="415.0" cy="237.46736915518431" r="5" fill="#2563eb"/>
+<circle cx="582.5" cy="251.8134587899002" r="5" fill="#2563eb"/>
+<circle cx="750.0" cy="258.8879187825909" r="5" fill="#2563eb"/>
+<path d="M150 393 h30" stroke="#2563eb" stroke-width="4"/>
+<text x="190" y="398" font-size="15">Full Loss</text>
+<polyline points="80.00,124.84 247.50,215.81 415.00,239.99 582.50,252.40 750.00,257.55" stroke="#059669" stroke-width="4" fill="none"/>
+<circle cx="80.0" cy="124.84447267782409" r="5" fill="#059669"/>
+<circle cx="247.5" cy="215.81211244729582" r="5" fill="#059669"/>
+<circle cx="415.0" cy="239.98940101175813" r="5" fill="#059669"/>
+<circle cx="582.5" cy="252.40069466122762" r="5" fill="#059669"/>
+<circle cx="750.0" cy="257.5456721491547" r="5" fill="#059669"/>
+<path d="M450 393 h30" stroke="#059669" stroke-width="4"/>
+<text x="490" y="398" font-size="15">Answer-only Loss</text>
+<text x="415" y="370" text-anchor="middle">Epoch</text>
+</g></svg>

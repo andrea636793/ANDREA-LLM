@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ANDREA-LLM V0.12</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1220;color:#f1f5f9;font:16px/1.7 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+main,nav,footer{max-width:1100px;margin:auto;padding:24px}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap}
+a{color:#93c5fd}
+header{padding:60px 0 35px}
+h1{font-size:clamp(36px,7vw,76px);line-height:1.12;letter-spacing:-.04em}
+h2{font-size:28px}
+p{color:#aebdd0}
+small{color:#93c5fd;letter-spacing:.1em}
+section{margin:55px 0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{padding:22px;background:#142035;border:1px solid #293b54;border-radius:12px}
+.metric{font-size:30px;font-weight:bold}
+.label{font-size:13px;color:#aebdd0}
+img{width:100%;border-radius:12px}
+.button{display:inline-block;background:#2563eb;color:white;padding:12px 20px;border-radius:8px;text-decoration:none}
+table{width:100%;border-collapse:collapse;min-width:500px}
+th,td{text-align:left;padding:12px;border-bottom:1px solid #344155}
+.scroll{overflow-x:auto}
+footer{border-top:1px solid #293b54;color:#aebdd0}
+@media(max-width:700px){
+.grid,.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+.two{grid-template-columns:1fr}
+header{padding:25px 0}
+}
+@media(max-width:380px){.grid,.three{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav>
+<strong>ANDREA-LLM</strong>
+<a href="https://github.com/andrea636793/ANDREA-LLM">GitHub Repository</a>
+</nav>
+<main>
+<header>
+<small>INDEPENDENT AI RESEARCH / V0.12</small>
+<h1>Building Intelligence<br>From Scratch.</h1>
+<p>데이터 수집부터 토크나이저, Transformer, GPU 학습 및 추론까지 직접 구현하는 독립적인 언어 모델 연구개발 프로젝트.</p>
+<a class="button" href="#research">연구 성과 보기</a>
+</header>
+
+<div class="grid">
+<div class="card"><div class="metric">9.06M</div><div class="label">Model Parameters</div></div>
+<div class="card"><div class="metric">237/237</div><div class="label">Software Tests Passed</div></div>
+<div class="card"><div class="metric">12.2223</div><div class="label">Best Validation PPL (V0.11)</div></div>
+<div class="card"><div class="metric">7,473</div><div class="label">QA Examples</div></div>
+</div>
+
+<section>
+<small>01 / ENGINEERING</small>
+<h2>System Architecture</h2>
+<div class="three">
+<div class="card"><h3>Data Engineering</h3><p>Parquet 변환과 한국어 정제 모듈</p></div>
+<div class="card"><h3>BPE Tokenizer</h3><p>8,192개 어휘</p></div>
+<div class="card"><h3>Transformer</h3><p>6 Layers / 8 Heads / 256 Dimensions</p></div>
+<div class="card"><h3>GPU Training</h3><p>Full Loss 및 Answer-only Loss</p></div>
+<div class="card"><h3>Inference</h3><p>Greedy 및 Top-k Sampling</p></div>
+<div class="card"><h3>Evaluation</h3><p>Perplexity, 토큰 정확도, 산술 검증</p></div>
+</div>
+<p>한국어 정제 모듈의 전처리 CLI 자동 연결은 향후 과제입니다.</p>
+</section>
+
+<section id="research">
+<small>02 / EXPERIMENT</small>
+<h2>Learning Performance</h2>
+<div class="two">
+<img src="assets/learning-curve.svg" alt="Validation perplexity">
+<img src="assets/token-accuracy.svg" alt="Validation token accuracy">
+</div>
+<p>2026년 12월 2일 실제 V0.11 실험 데이터 기반 그래프입니다.</p>
+</section>
+
+<section>
+<small>03 / EVALUATION</small>
+<h2>Model Comparison</h2>
+<div class="card scroll">
+<table>
+<thead><tr><th>Model</th><th>Train PPL</th><th>Val PPL</th><th>Val Accuracy</th></tr></thead>
+<tbody><tr><td>D-medium-512</td><td>9.3621</td><td>12.9797</td><td>52.90%</td></tr><tr><td>F-QA-full</td><td>7.1048</td><td>12.2223</td><td>53.65%</td></tr><tr><td>G-QA-answer-only</td><td>6.0946</td><td>12.4912</td><td>54.38%</td></tr></tbody>
+</table>
+</div>
+<p>토큰 정확도는 실제 수학 문제 정답률과 다릅니다.</p>
+</section>
+
+<section>
+<small>04 / REASONING</small>
+<h2>Mathematical Reasoning</h2>
+<div class="three">
+<div class="card"><div class="metric">192</div><div class="label">Generated Responses</div></div>
+<div class="card"><div class="metric">6/192</div><div class="label">Final-number Matches</div></div>
+<div class="card"><div class="metric">0/192</div><div class="label">Strict Joint Criterion</div></div>
+</div>
+<p>현재는 실험 단계의 모델입니다. 독립 테스트 데이터와 다중 시드 검증이 필요합니다.</p>
+</section>
+
+<section>
+<small>05 / INTERACTIVE DEMO</small>
+<h2>AI Laboratory</h2>
+<div class="card">
+<p>별도의 브라우저 기반 언어 모델 학습 실습 환경입니다. 위 연구 모델의 실시간 추론 서비스는 아닙니다.</p>
+<a class="button" href="https://andrea-llm-classroom.amicablesun5.chatgpt.site/">AI 실습 시작하기</a>
+</div>
+</section>
+
+<section>
+<small>06 / DOCUMENTATION</small>
+<h2>Research Archive</h2>
+<div class="card">
+<p><a href="https://github.com/andrea636793/ANDREA-LLM/blob/main/integration-v0.12.md">V0.12 Integration Report</a></p>
+<p><a href="https://github.com/andrea636793/ANDREA-LLM/blob/main/research-v0.11.md">V0.11 Research Report</a></p>
+<p><a href="learning-curve.csv">Learning Curve CSV</a></p>
+<p><a href="common-qa-evaluation.csv">QA Evaluation CSV</a></p>
+<p><a href="reasoning-comparison.csv">Reasoning Comparison CSV</a></p>
+</div>
+</section>
+</main>
+
+<footer>
+ANDREA-LLM V0.12 / Independent AI Research / 2026-12-02
+<p>V0.12는 소프트웨어 통합 버전입니다. 추가 모델 학습은 수행하지 않았습니다.</p>
+</footer>
+</body>
+</html>
