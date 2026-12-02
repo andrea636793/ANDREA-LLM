@@ -1,122 +1,120 @@
 # ANDREA-LLM V0.11
 
+**언어 모델 연구 실험 보고서 | 2026년 12월 2일**
 
+## 프로젝트 개요
 
-**Research Report | 2026-12-02**
+파이썬(Python)과 파이토치(PyTorch)를 기반으로 구현한 독자적인 실험용 언어 모델 연구개발 시스템입니다.
 
-## Project Overview
+외부 사전학습 언어 모델에 의존하지 않고 데이터 처리, 토큰 변환, 트랜스포머, 학습, 추론 및 평가 시스템을 직접 구현하는 연구 프로젝트입니다.
 
-ANDREA-LLM is an independent experimental language model research engine implemented in Python and PyTorch.
+## 개발 이력
 
-외부 사전학습 LLM에 의존하지 않고 데이터 처리, 토크나이저, Transformer, 학습, 추론 및 평가 시스템을 직접 구현하는 연구 프로젝트입니다.
-
-## Development Milestones
-
-| Version | Capability |
+| 버전 | 주요 개발 내용 |
 |---|---|
-| V0.1 | Transformer implementation |
-| V0.2 | Data collection and preprocessing |
-| V0.3 | BPE tokenizer |
-| V0.4 | Streaming and memory-mapped token storage |
-| V0.5 | Epoch sampling and resumable checkpoints |
-| V0.6 | Inference and generation benchmarks |
-| V0.7 | Learning rate scheduling |
-| V0.8 | Adaptive training control |
-| V0.9 | Exact arithmetic verification |
-| V0.10 | Configurable Transformer architecture |
-| V0.11 | Independent QA and answer-only training |
+| V0.1 | 트랜스포머 구현 |
+| V0.2 | 데이터 수집 및 전처리 |
+| V0.3 | 바이트 쌍 병합(BPE) 토크나이저 |
+| V0.4 | 스트리밍 및 메모리 매핑 기반 토큰 저장 |
+| V0.5 | 반복 학습 단위의 표본 추출 및 학습 상태 저장·재개 |
+| V0.6 | 추론 및 문장 생성 성능 평가 |
+| V0.7 | 학습률 일정 관리 |
+| V0.8 | 적응형 학습 제어 |
+| V0.9 | 정확한 산술 연산 검증 |
+| V0.10 | 설정 변경이 가능한 트랜스포머 구조 |
+| V0.11 | 개별 질의응답 단위 학습 및 답변 중심 학습 |
 
-## Development Environment
+## 개발 환경
 
-| Component | Specification |
+| 구성 요소 | 사양 |
 |---|---|
-| CPU | Intel Core i9-13900 |
-| GPU | NVIDIA GeForce RTX 4070 12GB |
-| RAM | 32GB DDR5 |
-| Language | Python |
-| Framework | PyTorch |
-| Tokenizer | BPE, vocabulary 8192 |
-| Parameters | 9,064,448 |
-| Context | 512 tokens |
-| Automated tests | 186 passed |
+| 중앙처리장치 | Intel Core i9-13900 |
+| 그래픽처리장치 | NVIDIA GeForce RTX 4070 12GB |
+| 메모리 | 32GB DDR5 |
+| 프로그래밍 언어 | 파이썬(Python) |
+| 딥러닝 프레임워크 | 파이토치(PyTorch) |
+| 토큰 변환기 | 바이트 쌍 병합(BPE), 어휘 8,192개 |
+| 매개변수 | 9,064,448개 |
+| 문맥 길이 | 512토큰 |
+| 자동화 테스트 | 186개 통과 |
 
-## Dataset
+## 학습 데이터
 
-GSM8K mathematical reasoning dataset.
+GSM8K 수학적 추론 데이터셋을 사용했습니다.
 
-| Split | Questions | Answer targets |
+| 구분 | 문제 수 | 답변 예측 대상 토큰 수 |
 |---|---:|---:|
-| Training | 6,758 | 641,135 |
-| Validation | 715 | 69,785 |
+| 학습 | 6,758 | 641,135 |
+| 검증 | 715 | 69,785 |
 
-The original dataset is not redistributed here.
+원본 데이터셋은 이 저장소에서 재배포하지 않습니다.
 
-## Prompt Encoding Correction
+## 입력 문장 인코딩 개선
 
-The previous inference pipeline automatically appended an EOS token to unfinished question-answer prompts.
+기존 추론 과정에서는 답변이 아직 완성되지 않은 질의응답 입력 끝에 종료 토큰(EOS)을 자동으로 추가했습니다.
 
-A controlled experiment with unchanged model weights reduced role-marker regeneration from 100% to 3.125% after removing the premature EOS token.
+모델 가중치를 그대로 유지한 통제 실험에서 조기에 삽입된 종료 토큰을 제거한 결과, 역할 구분자 재생성 비율이 100%에서 3.125%로 감소했습니다.
 
-The ablation evaluated 192 responses and reproduced all 64 historical legacy responses.
+입력 방식별 비교 실험에서는 총 192개의 응답을 평가했으며, 기존 방식의 응답 64개를 모두 동일하게 재현했습니다.
 
-## Five-Epoch Common QA Evaluation
+## 5회 반복 학습 후 공통 질의응답 평가
 
-| Model | Train PPL | Validation PPL | Validation accuracy | Generalization gap |
+| 모델 | 학습 혼란도 | 검증 혼란도 | 검증 토큰 정확도 | 일반화 격차 |
 |---|---:|---:|---:|---:|
-| D-medium-512 | 9.3621 | 12.9797 | 52.8996% | 0.3267 |
-| F-QA-full | 7.1048 | 12.2223 | 53.6519% | 0.5425 |
-| G-QA-answer-only | 6.0946 | 12.4912 | 54.3799% | 0.7176 |
+| D · 연속 토큰 학습 | 9.3621 | 12.9797 | 52.8996% | 0.3267 |
+| F · 질문·답변 전체 학습 | 7.1048 | 12.2223 | 53.6519% | 0.5425 |
+| G · 답변 중심 학습 | 6.0946 | 12.4912 | 54.3799% | 0.7176 |
 
-## Mathematical Reasoning Benchmark
+## 수학적 추론 성능 평가
 
-32 validation questions, two decoding strategies, three models, 192 generated responses.
+검증 문제 32개, 답변 생성 방식 2종, 모델 3종을 이용하여 총 192개의 응답을 생성했습니다.
 
-| Model | Strategy | Exact final-number matches | Arithmetic accuracy | Role restart | Strict joint |
+| 모델 | 생성 방식 | 최종 정답 수치 일치 | 산술 정확도 | 역할 재생성률 | 엄격한 종합 검증 통과 |
 |---|---|---:|---:|---:|---:|
-| D-medium-512 | greedy | 1/32 | 19.59% | 3.125% | 0 |
-| D-medium-512 | sample | 1/32 | 11.65% | 3.125% | 0 |
-| F-QA-full | greedy | 2/32 | 15.22% | 0.000% | 0 |
-| F-QA-full | sample | 2/32 | 14.56% | 0.000% | 0 |
-| G-QA-answer-only | greedy | 0/32 | 23.00% | 0.000% | 0 |
-| G-QA-answer-only | sample | 0/32 | 13.33% | 0.000% | 0 |
+| D · 연속 토큰 학습 | 최대 확률 선택 | 1/32 | 19.59% | 3.125% | 0 |
+| D · 연속 토큰 학습 | 확률 표본 추출 | 1/32 | 11.65% | 3.125% | 0 |
+| F · 전체 학습 | 최대 확률 선택 | 2/32 | 15.22% | 0.000% | 0 |
+| F · 전체 학습 | 확률 표본 추출 | 2/32 | 14.56% | 0.000% | 0 |
+| G · 답변 중심 학습 | 최대 확률 선택 | 0/32 | 23.00% | 0.000% | 0 |
+| G · 답변 중심 학습 | 확률 표본 추출 | 0/32 | 13.33% | 0.000% | 0 |
 
-## Research Findings
+## 연구 결과
 
-- Independent QA models achieved better common validation answer-token metrics than the stream model.
-- The full-loss QA model achieved the lowest validation answer perplexity.
-- The answer-only model achieved the highest validation token accuracy but a larger generalization gap.
-- Neither objective demonstrated reliable mathematical reasoning at this training scale.
-- Six final-number matches were observed, but all failed the strict joint criterion.
+- 개별 질의응답 단위로 학습한 모델은 연속 토큰 학습 모델보다 공통 검증 답변 토큰 평가에서 우수한 성능을 기록했습니다.
+- 질문·답변 전체 학습 모델은 가장 낮은 검증 답변 혼란도를 기록했습니다.
+- 답변 중심 학습 모델은 가장 높은 검증 토큰 정확도를 기록했지만 일반화 격차도 더 컸습니다.
+- 현재 학습 규모에서는 두 학습 목적 함수 모두 신뢰할 수 있는 수학적 추론 능력을 입증하지 못했습니다.
+- 최종 정답 수치가 일치한 응답은 6개였지만 모두 엄격한 종합 검증 기준을 통과하지 못했습니다.
 
-## Limitations
+## 연구의 한계
 
-This is a small experimental model, not a production-ready mathematical assistant.
+현재 모델은 실험용 소형 언어 모델이며 실제 서비스에 투입할 수 있는 수준의 수학 문제 해결 도구가 아닙니다.
 
-Teacher-forced token accuracy is not problem-solving accuracy. The generation benchmark uses a repeatedly evaluated validation subset, not an untouched test set.
+정답 토큰을 앞선 문맥으로 제공하는 조건에서 측정한 토큰 정확도는 실제 문제 해결 정확도와 다릅니다. 생성 성능 평가는 반복적으로 사용한 검증 데이터의 일부를 대상으로 수행했으며, 아직 사용하지 않은 독립 시험 데이터에 대한 평가는 아닙니다.
 
-The D/F comparison also differs in batching and learning-rate schedules. The F/G comparison controls these settings but uses only one seed.
+D와 F 모델의 비교에서는 배치 구성과 학습률 일정에도 차이가 있습니다. F와 G 모델의 비교에서는 이 조건을 통제했지만 하나의 무작위 시드만 사용했습니다.
 
-Arithmetic verification alone does not establish semantic correctness.
+산술 검증만으로 답변 전체의 의미적 정확성을 입증할 수는 없습니다.
 
-## Experimental Results
+## 실험 결과 자료
 
-- [Learning curves](learning-curve.csv)
-- [Common QA evaluation](common-qa-evaluation.csv)
-- [Reasoning benchmark](reasoning-comparison.csv)
+- [학습 성능 변화 자료](learning-curve.csv)
+- [공통 질의응답 평가 자료](common-qa-evaluation.csv)
+- [수학적 추론 평가 자료](reasoning-comparison.csv)
 
-## Next Research Directions
+## 향후 연구 과제
 
-- Length bucketing and training efficiency
-- Larger-scale dataset preparation and pretraining
-- Independent test-set evaluation
-- Multi-seed objective comparisons
-- Improved mathematical reasoning
+- 길이가 유사한 데이터를 묶어 학습 효율 개선
+- 대규모 학습 데이터 준비 및 사전학습
+- 독립 시험 데이터 평가
+- 여러 무작위 시드를 이용한 학습 목적 함수 비교
+- 수학적 추론 능력 개선
 
-## Research Snapshot
+## 연구 기록
 
-- Date: 2026-12-02
-- Version: V0.11
-- Final verified experiment: STEP 181
-- Automated tests: 186/186
+- 연구일: 2026년 12월 2일
+- 개발 버전: V0.11
+- 최종 검증 실험: 181단계
+- 자동화 테스트: 186/186
 
-This public report contains aggregate experimental statistics only. Model weights, raw data, credentials and internal development history are not included.
+이 공개 보고서에는 집계된 실험 통계만 포함되어 있습니다. 모델 가중치, 원본 데이터, 인증 정보 및 내부 개발 이력은 포함하지 않습니다.

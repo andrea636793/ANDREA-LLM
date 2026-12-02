@@ -1,42 +1,41 @@
 # ANDREA-LLM V0.12
 
-Independent Language Model Research Engine
+독자적인 언어 모델 연구개발 시스템
 
-## Integrated Features
+## 통합된 주요 기능
 
-- Korean Wikipedia text normalization
-- Parquet data adaptation
-- Custom BPE tokenizer
-- Streaming and memory-mapped token storage
-- Configurable Transformer architecture
-- Full-loss and answer-only training
-- Adaptive training and resumable checkpoints
-- Autoregressive inference
-- Mathematical reasoning evaluation
+- 한국어 위키백과 텍스트 정규화
+- 파케이(Parquet) 데이터 형식 변환
+- 자체 바이트 쌍 병합(BPE) 토크나이저
+- 스트리밍 및 메모리 매핑 기반 토큰 저장
+- 설정 변경이 가능한 트랜스포머 신경망 구조
+- 질문·답변 전체 학습 및 답변 중심 학습
+- 적응형 학습 제어 및 학습 상태 저장·재개
+- 자기회귀 방식의 추론
+- 수학적 추론 능력 평가
 
-## Verification
+## 소프트웨어 검증 결과
 
-| Metric | Result |
+| 검증 항목 | 결과 |
 |---|---:|
-| Automated tests | 237/237 |
-| Failures | 0 |
-| Errors | 0 |
-| Skipped | 0 |
+| 자동화 테스트 | 237/237 |
+| 실패 | 0 |
+| 오류 | 0 |
+| 생략 | 0 |
 
-## Data Governance
+## 데이터 이용 관리
 
-Unapproved dataset configurations remain isolated.
-Training permission remains disabled pending license review.
+이용 승인이 완료되지 않은 데이터의 설정은 별도로 분리하여 관리합니다.
+이용 허락 조건에 대한 검토가 완료되기 전까지 해당 데이터의 학습을 허용하지 않습니다.
 
-## Research Status
+## 현재 연구 상태
 
-Data engineering and language model modules are now
-integrated into one codebase.
+데이터 처리 모듈과 언어 모델 모듈을 하나의 소스코드 체계로 통합했습니다.
 
-The Korean text cleaner remains a standalone module.
-Automatic preprocessing integration is future work.
+한국어 텍스트 정제 모듈은 독립 모듈로 구현되어 있습니다.
+전처리 프로그램과의 자동 연결은 향후 개발 과제입니다.
 
-No additional model training was performed.
-Previously published model metrics remain V0.11 results.
+이번 통합 과정에서 추가적인 모델 학습은 수행하지 않았습니다.
+기존에 공개된 모델 성능은 V0.11의 실험 결과입니다.
 
-Research date: 2026-12-02.
+연구일: 2026년 12월 2일
